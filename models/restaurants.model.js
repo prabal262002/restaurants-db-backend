@@ -8,7 +8,7 @@ const restaurantSchema = new mongoose.Schema({
     cuisine: {
         required:true,
         type: [String],
-        enum: ['American','Italian','Chinese','Indian','Japanese','Mexican','thai','French','Mediterranean', 'Greek', 'Spanish','Other'],
+        enum: ['American','Italian','Chinese','Indian','Japanese','Mexican','Thai','French','Mediterranean', 'Greek', 'Spanish','Other'],
     },
     location : {
         type: String,
