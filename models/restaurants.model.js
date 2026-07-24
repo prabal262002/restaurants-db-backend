@@ -24,7 +24,10 @@ const restaurantSchema = new mongoose.Schema({
         type: [String]
     },
     website: String,
-    phoneNumber: String,
+    phoneNumber: {
+        type: String,
+        required: true,
+    },
     openHours: String,
     priceRange: {
         type:String,
