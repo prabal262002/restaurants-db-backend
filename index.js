@@ -5,20 +5,50 @@ const Restaurant = require("./models/restaurants.model");
 
 initializeDB();
 
+// const newRestaurant = {
+//   name: "Cha Cha",
+//   cuisine: ["Spanish"],
+//   location: "123 Main Street, Anytown",
+//   rating: 4.0,
+//   reviews: [],
+//   website: "https://example.com",
+//   phoneNumber: "+1234567890",
+//   openHours: "Mon-Sun: 11:00 AM - 10:00 PM",
+//   priceRange: "$$ (11-30)",
+//   reservationsNeeded: true,
+//   isDeliveryAvailable: true,
+//   menuUrl: "https://example.com/menu",
+//   photos: ["https://example.com/photo1.jpg", "https://example.com/photo2.jpg"],
+// };
+// const newRestaurant = {
+//   name: "Somi",
+//   cuisine: ["Greek"],
+//   location: "11 Main Road, Gem",
+//   rating: 4.3,
+//   reviews: [],
+//   website: "https://somi-example.com",
+//   phoneNumber: "+1234997390",
+//   openHours: "Tue-Sun: 11:00 AM - 10:00 PM",
+//   priceRange: "$$ (11-30)",
+//   reservationsNeeded: false,
+//   isDeliveryAvailable: true,
+//   menuUrl: "https://somi-example.com/menu",
+//   photos: ["https://example.com/somi-photo1.jpg", "https://example.com/somi-photo2.jpg"],
+// };
 const newRestaurant = {
-  name: "Cha Cha",
-  cuisine: ["Spanish"],
-  location: "123 Main Street, Anytown",
-  rating: 4.0,
+  name: "Yo China",
+  cuisine: ["Chinese", "Italian"],
+  location: "MG Road, Bangalore",
+  rating: 3.9,
   reviews: [],
-  website: "https://example.com",
-  phoneNumber: "+1234567890",
-  openHours: "Mon-Sun: 11:00 AM - 10:00 PM",
-  priceRange: "$$ (11-30)",
+  website: "https://yo-example.com",
+  phoneNumber: "+1288997392",
+  openHours: "Tue-Sun: 10:00 AM - 11:00 PM",
+  priceRange: "$$$ (31-60)",
   reservationsNeeded: true,
-  isDeliveryAvailable: true,
-  menuUrl: "https://example.com/menu",
-  photos: ["https://example.com/photo1.jpg", "https://example.com/photo2.jpg"],
+  isDeliveryAvailable: false,
+  menuUrl: "https://yo-example.com/menu",
+  photos: ["https://example.com/yo-photo1.jpg", "https://example.com/yo-photo2.jpg", "https://example.com/yo-photo3.jpg"]
 };
 
 async function createMovieData( newRestaurant ){
@@ -32,4 +62,74 @@ async function createMovieData( newRestaurant ){
     }
 }
 
-createMovieData(newRestaurant);
+// createMovieData(newRestaurant);
+
+async function readAllRestaurants(){
+    try{
+        const restData = await Restaurant.find();
+        console.log(restData);
+    }catch(err){
+        console.log(err);
+    }
+}
+
+// readAllRestaurants();
+
+const readbyName = async( nameofRestaurant )=>{
+    try{
+        const data = await Restaurant.findOne({name:nameofRestaurant});
+        console.log(data);
+    }catch(err){
+        console.log(err);
+    }
+}
+
+// readbyName("New Restaurant");
+
+const readWithReservations = async()=>{
+    try{
+        const data = await Restaurant.find({reservationsNeeded: true});
+        console.log(data);
+        
+    }catch(err){
+        console.log(err);
+    }
+}
+
+readWithReservations();
+
+const readWithDelivery = async()=>{
+    try{
+        const data = await Restaurant.find({isDeliveryAvailable: true});
+        console.log(data);
+        
+    }catch(err){
+        console.log(err);
+    }
+}
+
+// readWithDelivery();
+
+const readByPhone = async()=>{
+    try{
+        const data = await Restaurant.find({phoneNumber: "+1288997392"});
+        console.log(data);
+        
+    }catch(err){
+        console.log(err);
+    }
+}
+
+// readByPhone();
+
+const readByCuisine = async()=>{
+    try{
+        const data = await Restaurant.find({cuisine: "Italian"});
+        console.log(data);
+        
+    }catch(err){
+        console.log(err);
+    }
+}
+
+readByCuisine();
