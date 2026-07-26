@@ -133,3 +133,36 @@ const readByCuisine = async()=>{
 }
 
 // readByCuisine();
+
+const updateUsingId = async(id,dataToUpdate)=>{
+    try{
+        const data = await Restaurant.findByIdAndUpdate(id,dataToUpdate);
+        console.log(data);
+    }catch(err){
+        console.log(err);
+    }
+}
+
+// updateUsingId('6a63bca30e5228aac2c4144e',{rating: 4.1});
+
+const updateUsingName = async(name,dataToUpdate)=>{
+    try{
+        const data = await Restaurant.findOneAndUpdate({name},dataToUpdate,{new:true});
+        console.log(data);
+    }catch(err){
+        console.log(err);
+    }
+}
+
+// updateUsingName("Somi",{name:"Som Sarovar"})
+
+const updateUsingNumber = async(number,dataToUpdate)=>{
+    try{
+        const data = await Restaurant.findOneAndUpdate({phoneNumber:number},dataToUpdate,{new:true});
+        console.log(data);
+    }catch(err){
+        console.log(err);
+    }
+}
+
+updateUsingNumber("+1288997392",{isDeliveryAvailable:true})
