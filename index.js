@@ -166,3 +166,31 @@ const updateUsingNumber = async(number,dataToUpdate)=>{
 }
 
 updateUsingNumber("+1288997392",{isDeliveryAvailable:true})
+
+const deleteRestaurantById = async(id)=>{
+    try{
+        const data = await Restaurant.findByIdAndDelete(id);
+        console.log("Deleted data: ", data);
+        
+    }catch(err){
+        console.log(err);
+    }
+}
+
+// deleteRestaurantById('6a61282430a9a978d4aeb80c');
+
+
+const deleteRestaurantByName = async(name)=>{
+    try{
+        const data = await Restaurant.findOneAndDelete({name});
+        console.log("Deleted data: ", data);
+        
+    }catch(err){
+        console.log(err);
+    }
+}
+
+deleteRestaurantByName('Yo China');
+
+
+
