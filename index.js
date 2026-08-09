@@ -2,6 +2,11 @@ const dns = require("dns");
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const {initializeDB} = require("./db/db.connect");
 const Restaurant = require("./models/restaurants.model");
+const express = require('express')
+const app = express();
+require("dotenv").config();
+app.use(express.json())
+
 
 initializeDB();
 
@@ -35,21 +40,22 @@ initializeDB();
 //   menuUrl: "https://somi-example.com/menu",
 //   photos: ["https://example.com/somi-photo1.jpg", "https://example.com/somi-photo2.jpg"],
 // };
-const newRestaurant = {
-  name: "Yo China",
-  cuisine: ["Chinese", "Italian"],
-  location: "MG Road, Bangalore",
-  rating: 3.9,
-  reviews: [],
-  website: "https://yo-example.com",
-  phoneNumber: "+1288997392",
-  openHours: "Tue-Sun: 10:00 AM - 11:00 PM",
-  priceRange: "$$$ (31-60)",
-  reservationsNeeded: true,
-  isDeliveryAvailable: false,
-  menuUrl: "https://yo-example.com/menu",
-  photos: ["https://example.com/yo-photo1.jpg", "https://example.com/yo-photo2.jpg", "https://example.com/yo-photo3.jpg"]
-};
+// const newRestaurant = {
+//   name: "Yo China",
+//   cuisine: ["Chinese", "Italian"],
+//   location: "MG Road, Bangalore",
+//   rating: 3.9,
+//   reviews: [],
+//   website: "https://yo-example.com",
+//   phoneNumber: "+1288997392",
+//   openHours: "Tue-Sun: 10:00 AM - 11:00 PM",
+//   priceRange: "$$$ (31-60)",
+//   reservationsNeeded: true,
+//   isDeliveryAvailable: false,
+//   menuUrl: "https://yo-example.com/menu",
+//   photos: ["https://example.com/yo-photo1.jpg", "https://example.com/yo-photo2.jpg", "https://example.com/yo-photo3.jpg"]
+// };
+
 
 async function createMovieData( newRestaurant ){
     try{
@@ -67,7 +73,8 @@ async function createMovieData( newRestaurant ){
 async function readAllRestaurants(){
     try{
         const restData = await Restaurant.find();
-        console.log(restData);
+        // console.log(restData);
+        return restData;
     }catch(err){
         console.log(err);
     }
@@ -75,10 +82,22 @@ async function readAllRestaurants(){
 
 // readAllRestaurants();
 
+
 const readbyName = async( nameofRestaurant )=>{
     try{
         const data = await Restaurant.findOne({name:nameofRestaurant});
+        // console.log(data);
+        return data;
+    }catch(err){
+        console.log(err);
+    }
+}
+
+const readbyLocation = async( location )=>{
+    try{
+        const data = await Restaurant.find({location});
         console.log(data);
+        return data;
     }catch(err){
         console.log(err);
     }
@@ -96,7 +115,7 @@ const readWithReservations = async()=>{
     }
 }
 
-readWithReservations();
+// readWithReservations();
 
 const readWithDelivery = async()=>{
     try{
@@ -110,10 +129,11 @@ const readWithDelivery = async()=>{
 
 // readWithDelivery();
 
-const readByPhone = async()=>{
+const readByPhone = async(phoneNumber)=>{
     try{
-        const data = await Restaurant.find({phoneNumber: "+1288997392"});
-        console.log(data);
+        const data = await Restaurant.findOne({phoneNumber});
+        // console.log(data);
+        return data;
         
     }catch(err){
         console.log(err);
@@ -122,11 +142,11 @@ const readByPhone = async()=>{
 
 // readByPhone();
 
-const readByCuisine = async()=>{
+const readByCuisine = async(cuisine)=>{
     try{
-        const data = await Restaurant.find({cuisine: "Italian"});
-        console.log(data);
-        
+        const data = await Restaurant.find({cuisine});
+        // console.log(data);
+        return data;
     }catch(err){
         console.log(err);
     }
@@ -165,7 +185,7 @@ const updateUsingNumber = async(number,dataToUpdate)=>{
     }
 }
 
-updateUsingNumber("+1288997392",{isDeliveryAvailable:true})
+// updateUsingNumber("+1288997392",{isDeliveryAvailable:true})
 
 const deleteRestaurantById = async(id)=>{
     try{
@@ -190,7 +210,76 @@ const deleteRestaurantByName = async(name)=>{
     }
 }
 
-deleteRestaurantByName('Yo China');
+// deleteRestaurantByName('Yo China');
 
 
+const PORT= process.env.PORT || 3000;
 
+app.listen(PORT, ()=>{
+    console.log(`Server is running on port-${PORT}...`);
+})
+
+app.get("/restaurants", async (req,res)=>{
+    try{
+        const data = await readAllRestaurants();
+        if(data){
+            res.json(data);
+        }else{
+            res.status(400).json({error:`Error reading the restaurants`})
+        }
+    }catch(error){
+        res.status(400).json({error:`Failed!! - ${error}`})
+    }
+})
+
+app.get("/restaurants/:name", async (req,res)=>{
+    try{
+        const data = await readbyName(req.params.name);
+        if(data){
+            res.json(data);
+        }else{
+            res.status(400).json({error:`Error reading the restaurant`})
+        }
+    }catch(error){
+        res.status(400).json({error:`Failed!! - ${error}`})
+    }
+})
+
+app.get("/restaurants/directory/:phoneNumber", async (req,res)=>{
+    try{
+        const data = await readByPhone(req.params.phoneNumber);
+        if(data){
+            res.json(data);
+        }else{
+            res.status(400).json({error:`Error reading the restaurant`})
+        }
+    }catch(error){
+        res.status(400).json({error:`Failed!! - ${error}`})
+    }
+})
+
+app.get("/restaurants/cuisine/:cuisineName", async (req,res)=>{
+    try{
+        const data = await readByCuisine(req.params.cuisineName);
+        if(data.length !=0){
+            res.json(data);
+        }else{
+            res.status(400).json({error:`Error reading the restaurant`})
+        }
+    }catch(error){
+        res.status(400).json({error:`Failed!! - ${error}`})
+    }
+})
+
+app.get("/restaurants/location/:restaurantLocation", async (req,res)=>{
+    try{
+        const data = await readbyLocation(req.params.restaurantLocation);
+        if(data.length !=0){
+            res.json(data);
+        }else{
+            res.status(400).json({error:`Error reading the restaurant`})
+        }
+    }catch(error){
+        res.status(400).json({error:`Failed!! - ${error}`})
+    }
+})
