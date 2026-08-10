@@ -293,3 +293,27 @@ app.post("/restaurants", async (req, res) => {
     res.status(500).json({ error: `Failed to add restaurant - ${error}` })
   }
 })
+
+async function deleteRestaurant(restaurantId) {
+    try {
+        const deletedRestaurant = await Restaurant.findByIdAndDelete(restaurantId);
+        return deletedRestaurant;
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+app.delete("/restaurants/:restaurantId", async (req, res) => {
+    try {
+        const deletedRestaurant = await deleteRestaurant(req.params.restaurantId);
+        
+        if (deletedRestaurant) {
+            res.status(200).json({ message: "Restaurant deleted successfully.", restaurant: deletedRestaurant });
+        } else {
+            res.status(404).json({ error: "Restaurant not found." });
+        }
+    } catch (error) {
+        res.status(500).json({ error: "Failed to delete restaurant." });
+    }
+});
