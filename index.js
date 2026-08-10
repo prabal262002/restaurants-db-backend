@@ -57,11 +57,12 @@ initializeDB();
 // };
 
 
-async function createMovieData( newRestaurant ){
+async function createRestaurantData( newRestaurant ){
     try{
         const restaurant = new Restaurant(newRestaurant);
         const savedRestaurant = await restaurant.save();
-        console.log(savedRestaurant.name);
+        // console.log(savedRestaurant.name);
+        return savedRestaurant;
 
     }catch(err){
         throw err;
@@ -282,4 +283,13 @@ app.get("/restaurants/location/:restaurantLocation", async (req,res)=>{
     }catch(error){
         res.status(400).json({error:`Failed!! - ${error}`})
     }
+})
+
+app.post("/restaurants", async (req, res) => {
+  try {
+    const savedRestaurant = await createRestaurantData(req.body)
+    res.status(201).json({ message: "Restaurant added successfully.", restaurant: savedRestaurant })
+  } catch (error) {
+    res.status(500).json({ error: `Failed to add restaurant - ${error}` })
+  }
 })
