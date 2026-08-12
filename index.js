@@ -317,3 +317,31 @@ app.delete("/restaurants/:restaurantId", async (req, res) => {
         res.status(500).json({ error: "Failed to delete restaurant." });
     }
 });
+
+async function updateRestaurant(restaurantId, dataToUpdate) {
+  try {
+    const updatedRestaurant = await Restaurant.findByIdAndUpdate(
+      restaurantId, 
+      dataToUpdate, 
+      { new: true }
+    );
+    return updatedRestaurant;
+  } catch (error) {
+    console.log("Error in updating Restaurant data", error);
+    throw error;
+  }
+}
+
+app.post("/restaurants/:restaurantId", async (req, res) => {
+  try {
+    const updatedRestaurant = await updateRestaurant(req.params.restaurantId, req.body);
+    
+    if (updatedRestaurant) {
+      res.status(200).json({ message: "Restaurant updated successfully.", restaurant: updatedRestaurant });
+    } else {
+      res.status(404).json({ error: "Restaurant not found." });
+    }
+  } catch (error) {
+    res.status(500).json({ error: "Failed to update restaurant." });
+  }
+});
